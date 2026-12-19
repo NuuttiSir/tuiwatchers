@@ -83,7 +83,7 @@ func PrefetchEmoteImage(id string) {
 		cache.RWM.Lock()
 		delete(cache.inflight, id)
 		cache.RWM.Unlock()
-}()
+	}()
 }
 
 // NOTE: This is ATM a signle-chunk transmission. Images larger than 4mb one

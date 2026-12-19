@@ -9,7 +9,6 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/NuuttiSir/tuiwatchers/internal/chat"
-	// "github.com/NuuttiSir/tuiwatchers/internal/emotes"
 	"github.com/NuuttiSir/tuiwatchers/internal/player"
 	"github.com/NuuttiSir/tuiwatchers/internal/tui"
 	"github.com/NuuttiSir/tuiwatchers/internal/twitch"
@@ -92,10 +91,7 @@ func main() {
 		return
 	}
 
-	for {
-		if finalModel.State == tui.PageQuitting || finalModel.SelectedChannel == "" {
-			break
-		}
+	for finalModel.State != tui.PageQuitting && finalModel.SelectedChannel != "" {
 
 		broadcasterID := finalModel.BroadcasterIDs[finalModel.SelectedChannel]
 		tokenFile := finalModel.TokenFile

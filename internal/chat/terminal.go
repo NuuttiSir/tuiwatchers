@@ -71,7 +71,7 @@ func (rt *RawTerminal) PrintMessage(line ChatLine) {
 }
 
 func (rt *RawTerminal) PrintSystem(text string) {
-	rt.PrintMessage(ChatLine{User: "system", 
+	rt.PrintMessage(ChatLine{User: "system",
 		Parts: []twitch.MessagePart{{Kind: "text", Text: text}}})
 }
 
